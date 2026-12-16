@@ -1,0 +1,236 @@
+author: ''
+brandUpdateTime: ''
+campaignType: template
+fields: {}
+fieldsHistory: []
+firstLoadSocialIcons: false
+fonts: []
+id: ''
+name: ''
+subject: ''
+ui:
+  showDeleteOption: false
+user-hash: b2ef5dd4b0c81a8e76c48906a0d4f32c
+version: 3.0.1
+body:
+  id: 91ad1ad3-1096-46a8-8b96-2c92060ae507
+  type: body
+  layout:
+    320px:
+      width: 320px
+    default:
+      wrapper-width: 600px
+      background-color: '#F5EFE8'
+  content:
+  - content-type: wrapper
+    id: 28cf0d4b-faa6-4963-b798-c4166c5e38a1
+    title: Wrapper
+    type: rows
+    layout:
+      320px:
+        width: 320px
+      default:
+        align: center
+        valign: top
+        background-color: '#F5EFE8'
+    content:
+    - align: top
+      dist: '12'
+      gutter: 0px
+      id: b183ce3b-057a-4fcf-b281-e8dd17378076
+      moduleName: header
+      thumbnail: /assets/img/editor/grid_12.svg
+      title: Logo
+      type: grid-row
+      layout:
+        320px:
+          display: rows
+          width: 100%
+        default:
+          align: center
+          background-color: '#F5EFE8'
+          full-width: false
+          padding-top: 40px
+          padding-bottom: 24px
+          valign: top
+          width: 100%
+      content:
+      - id: c3c49b5a-e444-49a9-8b51-a4897a0361df
+        isEmpty: false
+        label: Drop content here
+        title: column 1
+        type: grid-column
+        layout:
+          320px: []
+          default:
+            padding-left: 0px
+            padding-right: 0px
+            valign: top
+        content:
+        - id: 4ac86be6-41fc-466a-b659-89a7a11053f7
+          title: Logo
+          type: text
+          layout:
+            320px:
+              padding-left: 20px
+              padding-right: 20px
+              width: 100%
+            default:
+              align: left
+              padding-left: 8px
+              padding-right: 8px
+              text-align: left
+              width: 100%
+          content: <p><img src="https://conciergeone.ch/email/logo.png" width="200" alt="Concierge One Suite" style="display:block;width:200px;height:auto;border:0;"></p>
+    - align: top
+      dist: '12'
+      gutter: 0px
+      id: 8564ebc1-4ac8-4bb1-ab8f-391ceae9a070
+      moduleName: text
+      thumbnail: /assets/img/editor/grid_12.svg
+      title: Card
+      type: grid-row
+      layout:
+        320px:
+          display: rows
+          width: 100%
+        default:
+          align: center
+          background-color: '#FFFFFF'
+          full-width: false
+          padding-top: 44px
+          padding-bottom: 44px
+          valign: top
+          width: 100%
+      content:
+      - id: 9b5f715c-16f8-4d42-9837-09582e115e9f
+        isEmpty: false
+        label: Drop content here
+        title: column 1
+        type: grid-column
+        layout:
+          320px: []
+          default:
+            padding-left: 0px
+            padding-right: 0px
+            valign: top
+        content:
+        - id: 5c463569-5fb2-4117-b148-8f831af3467c
+          title: Confirmation
+          type: text
+          layout:
+            320px:
+              padding-left: 20px
+              padding-right: 20px
+              width: 100%
+            default:
+              align: left
+              padding-left: 40px
+              padding-right: 40px
+              text-align: left
+              width: 100%
+          content: <h1 style="margin:0 0 16px 0;font-size:32px;line-height:1.15;font-weight:600;color:#6B533E;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">Almost there, {{ contact.VORNAME }}.</h1><p style="margin:0 0 28px 0;font-size:16px;line-height:1.6;color:#57432F;">Thanks for signing up for Concierge One &ndash; the all-in-one management software for hotels. Please confirm your email address so we can let you know when we launch.</p><p style="margin:0 0 28px 0;"><a href="{{ doubleoptin }}" target="_blank" style="display:inline-block;padding:15px 28px;background-color:#6B533E;border-radius:12px;color:#F5EFE8;font-size:16px;font-weight:600;text-decoration:none;">Confirm my email</a></p><p style="margin:0;font-size:14px;line-height:1.6;color:#B8A08A;">If the button doesn&rsquo;t work, copy this link into your browser:<br><a href="{{ doubleoptin }}" style="color:#6B533E;word-break:break-all;">{{ doubleoptin }}</a></p><p style="margin:20px 0 0 0;font-size:14px;line-height:1.6;color:#B8A08A;">Didn&rsquo;t sign up? Just ignore this email &ndash; you won&rsquo;t hear from us.</p>
+    - align: top
+      dist: '12'
+      gutter: 0px
+      id: fa7e311a-db47-475c-901c-368bcbf1a5a5
+      moduleName: footer
+      thumbnail: /assets/img/editor/grid_12.svg
+      title: Footer
+      type: grid-row
+      layout:
+        320px:
+          display: rows
+          width: 100%
+        default:
+          align: center
+          background-color: '#F5EFE8'
+          full-width: false
+          padding-top: 24px
+          padding-bottom: 40px
+          valign: top
+          width: 100%
+      content:
+      - id: 55716f9a-5680-4908-8d93-b32c3ebe93a4
+        isEmpty: false
+        label: Drop content here
+        title: column 1
+        type: grid-column
+        layout:
+          320px: []
+          default:
+            padding-left: 0px
+            padding-right: 0px
+            valign: top
+        content:
+        - id: 7d2c0893-de8f-475b-b8dd-95fbce068653
+          title: Footer
+          type: text
+          layout:
+            320px:
+              padding-left: 20px
+              padding-right: 20px
+              width: 100%
+            default:
+              align: left
+              padding-left: 8px
+              padding-right: 8px
+              text-align: left
+              width: 100%
+          content: <p style="margin:0;font-size:13px;line-height:1.6;color:#57432F;">&copy; 2026 Concierge One &middot; <a href="mailto:contact@conciergeone.ch" style="color:#6B533E;text-decoration:none;">contact@conciergeone.ch</a> &middot; <a href="https://conciergeone.ch/privacy.html" style="color:#6B533E;text-decoration:none;">Privacy</a></p>
+media:
+  320px:
+    max-width: 600
+    min-width: 0
+styles:
+  default:
+    properties:
+      color: '#57432F'
+      font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif
+      font-size: 16px
+      line-height: '1.6'
+    title: Paragraph
+  default-button:
+    properties:
+      background-color: '#6B533E'
+      border-radius: 12px
+      border-width: 0px
+      color: '#F5EFE8'
+      font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif
+      font-size: 16px
+      remove-vml-button: optional
+      width: auto
+    title: Button
+  default-heading1:
+    properties:
+      color: '#6B533E'
+      font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif
+      font-size: 32px
+      font-weight: '600'
+    title: Heading 1
+  default-heading2:
+    properties:
+      color: '#3D2F22'
+      font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif
+      font-size: 24px
+      font-weight: '600'
+    title: Heading 2
+  default-heading3:
+    properties:
+      color: '#3D2F22'
+      font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif
+      font-size: 20px
+      font-weight: '600'
+    title: Heading 3
+  default-heading4:
+    properties:
+      color: '#3D2F22'
+      font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif
+      font-size: 18px
+      font-weight: '600'
+    title: Heading 4
+  default-link:
+    properties:
+      color: '#6B533E'
+      text-decoration: underline
+    title: Link
