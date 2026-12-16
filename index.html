@@ -111,9 +111,7 @@
   //    Brevo → Contacts → Forms → (your form) → Share → "Embed" → copy the
   //    URL from the form's  action="https://….sibforms.com/serve/…"  attribute.
   const BREVO_FORM_URL = 'https://aed330fe.sibforms.com/serve/MUIFABGuErKcX3sLkESAtEzLItPxI7b0c46MTgk-2DnlkALP9DNOYnpmZgfFjA33bwr98WwLumQlw93YfwYxWgWOcu8-tQeDGkCTegXtdXxigiXS0ogLOCFktd9KZY44qC8XDuMBwfBbvHjixy8C0CzFl-MGGxnbEhuukvGJdFfq50acuOB4joY12WL1w29k8HYtsaeyZLtCdssgdw==';
-  // 2) Optional email notification for each sign-up (FormSubmit). Set to '' to turn off.
-  const NOTIFY_ENDPOINT = 'https://formsubmit.co/ajax/contact@conciergeone.ch';
-  // 3) Cloudflare Turnstile (spam protection required by the Brevo form). Public site key only –
+  // 2) Cloudflare Turnstile (spam protection required by the Brevo form). Public site key only –
   //    never put the secret key here. conciergeone.ch must be listed under the widget's hostnames in Cloudflare.
   const TURNSTILE_SITEKEY = '0x4AAAAAAGzGcayS3QiBLyH7';
   // ─────────────────────────────────────────────────────────────────────
@@ -128,16 +126,6 @@
     // Brevo's form endpoint does not allow reading the response cross-origin,
     // so the request is sent "no-cors": it is delivered, but we cannot see the result.
     await fetch(BREVO_FORM_URL, { method: 'POST', mode: 'no-cors', body: data });
-  }
-
-  async function sendNotification(firstname, email) {
-    const r = await fetch(NOTIFY_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: firstname, email, _subject: 'New launch sign-up – Concierge One', _template: 'table', _captcha: 'false' })
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || String(d.success) === 'false') throw new Error(d.message || r.status);
   }
 
   // ── Turnstile ──
@@ -189,7 +177,6 @@
     label.textContent = 'Sending…';
     const jobs = [];
     if (BREVO_FORM_URL) jobs.push(sendToBrevo(firstname, email, token));
-    if (NOTIFY_ENDPOINT) jobs.push(sendNotification(firstname, email));
     const [results] = await Promise.all([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 300))]);
     btn.disabled = false; form.classList.remove('loading'); label.textContent = 'Notify me';
 
