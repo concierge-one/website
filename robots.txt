@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /confirmed.html
+Disallow: /email/
+
+Sitemap: https://conciergeone.ch/sitemap.xml

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found – Concierge One</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="This page does not exist.">
+<meta name="theme-color" content="#6B533E">
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+<style>
+  :root{
+    /* Palette from concierge-one/suite (style/colors.less) */
+    --c-0:#F5EFE8; --c-1:#E6D9CB; --c-2:#B8A08A;
+    --c-3:#6B533E; /* accent / logo colour */
+    --c-4:#57432F; --c-5:#3D2F22;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{
+    font-family:var(--font); color:var(--c-5); background:var(--c-0);
+    -webkit-font-smoothing:antialiased; min-height:100vh; min-height:100svh;
+    display:grid; grid-template-rows:auto 1fr auto; overflow:hidden; position:relative;
+    padding:clamp(24px,5vw,72px);
+  }
+  .bg-mark{position:fixed; right:-14vmin; bottom:-18vmin; width:78vmin; height:78vmin; color:var(--c-1); z-index:0; pointer-events:none; object-fit:contain}
+  header,main,footer{position:relative; z-index:1}
+  .wordmark{height:clamp(48px,5vw,64px); width:auto; display:block; color:var(--c-3)}
+  main{display:flex; align-items:center}
+  h1{font-size:clamp(64px,13vw,200px); line-height:.92; letter-spacing:-.045em; font-weight:600; color:var(--c-3)}
+  .lead{margin-top:clamp(24px,3vw,40px); font-size:clamp(17px,1.6vw,22px); line-height:1.55; color:var(--c-4); max-width:34em}
+  .lead strong{color:var(--c-5); font-weight:600}
+  .check{width:56px;height:56px;border-radius:50%;background:var(--c-3);color:var(--c-0);display:grid;place-items:center;margin-bottom:28px}
+  .check svg{width:28px;height:28px}
+  .back{display:inline-block;margin-top:32px;font-size:16px;font-weight:600;color:var(--c-3);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  footer{font-size:14px; color:var(--c-4); display:flex; justify-content:space-between; gap:12px 24px; flex-wrap:wrap}
+  footer nav{display:flex; gap:20px; flex-wrap:wrap}
+  .note a{color:var(--c-3)}
+  footer a{color:var(--c-3); text-decoration:none; font-weight:500}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:600px){h1{font-size:20vw}}
+</style>
+</head>
+<body>
+  <img class="bg-mark" src="/assets/bg-mark.png" alt="" aria-hidden="true">
+  <header><a href="/" aria-label="Concierge One – Home"><img class="wordmark" src="/assets/logo.png" width="534" height="112" alt="Concierge One Suite"></a></header>
+  <main>
+    <div>
+            <h1>Page not<br>found.</h1>
+      <p class="lead"><strong>Sorry, this page doesn’t exist.</strong><br>It may have moved, or the link may be wrong.</p>
+      <a class="back" href="/">&larr; Back to home</a>
+    </div>
+  </main>
+  <footer><span>© 2026 Concierge One</span><nav><a href="/imprint.html">Imprint</a><a href="/privacy.html">Privacy</a><a href="mailto:contact@conciergeone.ch">contact@conciergeone.ch</a></nav></footer>
+</body>
+</html>

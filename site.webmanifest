@@ -1,0 +1,20 @@
+{
+  "name": "Concierge One Suite",
+  "short_name": "Concierge One",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F5EFE8",
+  "theme_color": "#6B533E",
+  "icons": [
+    {
+      "src": "/assets/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
