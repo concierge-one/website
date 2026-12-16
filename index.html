@@ -50,6 +50,8 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
   .signup{max-width:660px}
+  .captcha{flex:1 1 100%; order:10}
+  .captcha:empty{display:none}
   .notify,.note{transition:opacity .3s ease, transform .3s ease}
   .signup.done .notify,.signup.done .note{opacity:0; transform:translateY(-6px); pointer-events:none}
   .success{margin-top:32px; display:flex; gap:18px; align-items:flex-start; padding:22px 24px; background:#fff; border:1.5px solid var(--c-1); border-radius:16px; opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease}
@@ -87,6 +89,7 @@
           <input type="text" name="firstname" placeholder="First name" aria-label="First name" autocomplete="given-name" required maxlength="80">
           <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <div class="captcha" id="captcha"></div>
           <button type="submit"><span class="label">Notify me</span><span class="spinner" aria-hidden="true"></span></button>
         </form>
         <p class="note" id="note" aria-live="polite">Be the first to know when we launch. By signing up you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
@@ -110,14 +113,18 @@
   const BREVO_FORM_URL = 'https://aed330fe.sibforms.com/serve/MUIFABGuErKcX3sLkESAtEzLItPxI7b0c46MTgk-2DnlkALP9DNOYnpmZgfFjA33bwr98WwLumQlw93YfwYxWgWOcu8-tQeDGkCTegXtdXxigiXS0ogLOCFktd9KZY44qC8XDuMBwfBbvHjixy8C0CzFl-MGGxnbEhuukvGJdFfq50acuOB4joY12WL1w29k8HYtsaeyZLtCdssgdw==';
   // 2) Optional email notification for each sign-up (FormSubmit). Set to '' to turn off.
   const NOTIFY_ENDPOINT = 'https://formsubmit.co/ajax/contact@conciergeone.ch';
+  // 3) Cloudflare Turnstile (spam protection required by the Brevo form). Public site key only –
+  //    never put the secret key here. conciergeone.ch must be listed under the widget's hostnames in Cloudflare.
+  const TURNSTILE_SITEKEY = '0x4AAAAAAGzGcayS3QiBLyH7';
   // ─────────────────────────────────────────────────────────────────────
 
-  async function sendToBrevo(firstname, email) {
+  async function sendToBrevo(firstname, email, token) {
     const data = new FormData();
     data.append('VORNAME', firstname);   // Brevo contact attribute for the first name (as named in the Brevo form)
     data.append('EMAIL', email);
     data.append('email_address_check', '');
     data.append('locale', 'en');
+    if (token) { data.append('cf-turnstile-response', token); data.append('g-recaptcha-response', token); }
     // Brevo's form endpoint does not allow reading the response cross-origin,
     // so the request is sent "no-cors": it is delivered, but we cannot see the result.
     await fetch(BREVO_FORM_URL, { method: 'POST', mode: 'no-cors', body: data });
@@ -132,6 +139,23 @@
     const d = await r.json().catch(() => ({}));
     if (!r.ok || String(d.success) === 'false') throw new Error(d.message || r.status);
   }
+
+  // ── Turnstile ──
+  let widgetId = null, tsToken = null, tsWaiters = [];
+  window.onTurnstileLoad = () => {
+    widgetId = turnstile.render('#captcha', {
+      sitekey: TURNSTILE_SITEKEY, theme: 'light', appearance: 'interaction-only', language: 'en',
+      callback: t => { tsToken = t; tsWaiters.splice(0).forEach(r => r(t)); },
+      'expired-callback': () => { tsToken = null; },
+      'error-callback': () => { tsToken = null; }
+    });
+  };
+  function getToken(timeout = 8000) {
+    if (!TURNSTILE_SITEKEY) return Promise.resolve(null);
+    if (tsToken) return Promise.resolve(tsToken);
+    return new Promise(res => { tsWaiters.push(res); setTimeout(() => res(null), timeout); });
+  }
+  function resetToken() { tsToken = null; if (window.turnstile && widgetId !== null) turnstile.reset(widgetId); }
 
   const form = document.getElementById('notify'), note = document.getElementById('note');
   const signup = document.getElementById('signup'), success = document.getElementById('success');
@@ -153,8 +177,13 @@
     if (form._honey.value) return; // spam bot
 
     btn.disabled = true; form.classList.add('loading');
+    let token = null;
+    if (BREVO_FORM_URL) {
+      token = await getToken();
+      if (!token) { btn.disabled = false; form.classList.remove('loading'); return fail('Please complete the security check below and try again.'); }
+    }
     const jobs = [];
-    if (BREVO_FORM_URL) jobs.push(sendToBrevo(firstname, email));
+    if (BREVO_FORM_URL) jobs.push(sendToBrevo(firstname, email, token));
     if (NOTIFY_ENDPOINT) jobs.push(sendNotification(firstname, email));
     const [results] = await Promise.all([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 600))]);
     btn.disabled = false; form.classList.remove('loading');
@@ -166,6 +195,7 @@
       ? `We just sent an email to <strong></strong>. Click the link in it to confirm your sign-up.`
       : `We’ll let you know when we launch.`;
     const strong = document.querySelector('#success-text strong'); if (strong) strong.textContent = email;
+    resetToken();
     signup.classList.add('done');
     setTimeout(() => { form.hidden = true; note.hidden = true; success.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => success.classList.add('show'))); }, 300);
   });
@@ -176,5 +206,6 @@
     signup.classList.remove('done'); form.firstname.focus();
   });
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 </body>
 </html>
