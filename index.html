@@ -18,6 +18,7 @@
     --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   *{box-sizing:border-box;margin:0}
+  [hidden]{display:none !important}
   body{
     font-family:var(--font); color:var(--c-5); background:var(--c-0);
     -webkit-font-smoothing:antialiased; min-height:100vh; min-height:100svh;
@@ -38,7 +39,30 @@
   .notify input:focus{border-color:var(--c-3); box-shadow:0 0 0 4px rgba(107,83,62,.12)}
   .notify button{font:inherit; font-size:16px; font-weight:600; padding:15px 24px; border-radius:12px; border:0; cursor:pointer; background:var(--c-3); color:var(--c-0); transition:background .2s}
   .notify button:hover{background:var(--c-4)}
-  .notify button:disabled{opacity:.6; cursor:default}
+  .notify button{position:relative; display:inline-flex; align-items:center; justify-content:center; gap:10px}
+  .notify button:disabled{cursor:default}
+  .notify .spinner{display:none; width:18px; height:18px; border-radius:50%; border:2.5px solid rgba(245,239,232,.35); border-top-color:var(--c-0); animation:spin .7s linear infinite}
+  .notify.loading .spinner{display:inline-block}
+  .notify.loading .label{opacity:.85}
+  .notify.loading input{opacity:.6}
+  .notify input.invalid{border-color:#b4533f; box-shadow:0 0 0 4px rgba(180,83,63,.12)}
+  .notify.shake{animation:shake .4s ease}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .signup{max-width:660px}
+  .notify,.note{transition:opacity .3s ease, transform .3s ease}
+  .signup.done .notify,.signup.done .note{opacity:0; transform:translateY(-6px); pointer-events:none}
+  .success{margin-top:32px; display:flex; gap:18px; align-items:flex-start; padding:22px 24px; background:#fff; border:1.5px solid var(--c-1); border-radius:16px; opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease}
+  .success.show{opacity:1; transform:none}
+  .success-check{flex:0 0 44px; width:44px; height:44px}
+  .success-check circle{fill:var(--c-3); transform-origin:center; transform:scale(0); transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+  .success-check path{fill:none; stroke:var(--c-0); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:40; stroke-dashoffset:40; transition:stroke-dashoffset .4s ease .35s}
+  .success.show .success-check circle{transform:scale(1)}
+  .success.show .success-check path{stroke-dashoffset:0}
+  .success-title{font-size:20px; font-weight:600; color:var(--c-5)}
+  .success-text{margin-top:4px; font-size:16px; line-height:1.55; color:var(--c-4)}
+  .success-again{margin-top:12px; padding:0; border:0; background:none; font:inherit; font-size:14px; font-weight:500; color:var(--c-3); text-decoration:underline; cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.notify.shake{animation:none} .success,.success-check circle,.success-check path{transition:none}}
   .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
   .note{margin-top:12px; font-size:14px; color:var(--c-2); min-height:1.4em}
   .note.ok{color:var(--c-3); font-weight:500}
@@ -58,13 +82,23 @@
     <div>
       <h1>Coming<br>soon.</h1>
       <p class="lead"><strong>The all-in-one management software for hotels.</strong><br>Reservations, guests, rooms and billing &ndash; in one place.</p>
-      <form id="notify" class="notify" novalidate>
-        <input type="text" name="firstname" placeholder="First name" aria-label="First name" autocomplete="given-name" required maxlength="80">
-        <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-        <button type="submit">Notify me</button>
-      </form>
-      <p class="note" id="note" aria-live="polite">Be the first to know when we launch. By signing up you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+      <div class="signup" id="signup">
+        <form id="notify" class="notify" novalidate>
+          <input type="text" name="firstname" placeholder="First name" aria-label="First name" autocomplete="given-name" required maxlength="80">
+          <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button type="submit"><span class="label">Notify me</span><span class="spinner" aria-hidden="true"></span></button>
+        </form>
+        <p class="note" id="note" aria-live="polite">Be the first to know when we launch. By signing up you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+        <div class="success" id="success" role="status" aria-live="polite" hidden>
+          <svg class="success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37 19"/></svg>
+          <div>
+            <p class="success-title" id="success-title">You&rsquo;re almost in!</p>
+            <p class="success-text" id="success-text">We just sent you an email. Click the link in it to confirm your sign-up.</p>
+            <button type="button" class="success-again" id="again">Sign up another email</button>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
   <footer><span>© 2026 Concierge One</span><nav><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a><a href="mailto:contact@conciergeone.ch">contact@conciergeone.ch</a></nav></footer>
@@ -80,7 +114,7 @@
 
   async function sendToBrevo(firstname, email) {
     const data = new FormData();
-    data.append('FIRSTNAME', firstname);   // Brevo contact attribute for the first name
+    data.append('VORNAME', firstname);   // Brevo contact attribute for the first name (as named in the Brevo form)
     data.append('EMAIL', email);
     data.append('email_address_check', '');
     data.append('locale', 'en');
@@ -100,32 +134,46 @@
   }
 
   const form = document.getElementById('notify'), note = document.getElementById('note');
+  const signup = document.getElementById('signup'), success = document.getElementById('success');
+  const noteDefault = note.innerHTML;
+
+  function fail(msg, field) {
+    note.className = 'note err'; note.textContent = msg;
+    if (field) { field.classList.add('invalid'); field.focus(); }
+    form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+  }
+  form.addEventListener('input', e => { e.target.classList.remove('invalid'); if (note.classList.contains('err')) { note.className = 'note'; note.innerHTML = noteDefault; } });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const input = form.email, nameInput = form.firstname, btn = form.querySelector('button');
+    const nameInput = form.firstname, input = form.email, btn = form.querySelector('button');
     const firstname = nameInput.value.trim(), email = input.value.trim();
-    if (!firstname) {
-      note.className = 'note err'; note.textContent = 'Please enter your first name.'; nameInput.focus(); return;
-    }
-    if (!email || !input.checkValidity()) {
-      note.className = 'note err'; note.textContent = 'Please enter a valid email address.'; input.focus(); return;
-    }
+    if (!firstname) return fail('Please enter your first name.', nameInput);
+    if (!email || !input.checkValidity()) return fail('Please enter a valid email address.', input);
     if (form._honey.value) return; // spam bot
-    btn.disabled = true;
+
+    btn.disabled = true; form.classList.add('loading');
     const jobs = [];
     if (BREVO_FORM_URL) jobs.push(sendToBrevo(firstname, email));
     if (NOTIFY_ENDPOINT) jobs.push(sendNotification(firstname, email));
-    const results = await Promise.allSettled(jobs);
-    btn.disabled = false;
-    if (jobs.length && results.some(r => r.status === 'fulfilled')) {
-      form.reset();
-      note.className = 'note ok';
-      note.textContent = BREVO_FORM_URL
-        ? `Thanks, ${firstname}! Please check your inbox to confirm your sign-up.`
-        : `Thanks, ${firstname}! We'll let you know when we launch.`;
-    } else {
-      note.className = 'note err'; note.textContent = 'Something went wrong. Please try again later.';
-    }
+    const [results] = await Promise.all([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 600))]);
+    btn.disabled = false; form.classList.remove('loading');
+
+    if (!jobs.length || !results.some(r => r.status === 'fulfilled')) return fail('Something went wrong. Please try again later.');
+
+    document.getElementById('success-title').textContent = BREVO_FORM_URL ? `You’re almost in, ${firstname}!` : `Thanks, ${firstname}!`;
+    document.getElementById('success-text').innerHTML = BREVO_FORM_URL
+      ? `We just sent an email to <strong></strong>. Click the link in it to confirm your sign-up.`
+      : `We’ll let you know when we launch.`;
+    const strong = document.querySelector('#success-text strong'); if (strong) strong.textContent = email;
+    signup.classList.add('done');
+    setTimeout(() => { form.hidden = true; note.hidden = true; success.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => success.classList.add('show'))); }, 300);
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    success.classList.remove('show'); success.hidden = true;
+    form.reset(); form.hidden = false; note.hidden = false; note.className = 'note'; note.innerHTML = noteDefault;
+    signup.classList.remove('done'); form.firstname.focus();
   });
 </script>
 </body>
