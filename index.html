@@ -141,18 +141,19 @@
   }
 
   // ── Turnstile ──
-  let widgetId = null, tsToken = null, tsWaiters = [];
+  let widgetId = null, tsToken = null, tsError = false, tsWaiters = [];
   window.onTurnstileLoad = () => {
     widgetId = turnstile.render('#captcha', {
       sitekey: TURNSTILE_SITEKEY, theme: 'light', appearance: 'interaction-only', language: 'en',
-      callback: t => { tsToken = t; tsWaiters.splice(0).forEach(r => r(t)); },
+      callback: t => { tsToken = t; tsError = false; tsWaiters.splice(0).forEach(r => r(t)); },
       'expired-callback': () => { tsToken = null; },
-      'error-callback': () => { tsToken = null; }
+      'error-callback': () => { tsToken = null; tsError = true; tsWaiters.splice(0).forEach(r => r(null)); }
     });
   };
-  function getToken(timeout = 8000) {
+  function getToken(timeout = 15000) {
     if (!TURNSTILE_SITEKEY) return Promise.resolve(null);
     if (tsToken) return Promise.resolve(tsToken);
+    if (tsError) return Promise.resolve(null);
     return new Promise(res => { tsWaiters.push(res); setTimeout(() => res(null), timeout); });
   }
   function resetToken() { tsToken = null; if (window.turnstile && widgetId !== null) turnstile.reset(widgetId); }
@@ -177,16 +178,20 @@
     if (form._honey.value) return; // spam bot
 
     btn.disabled = true; form.classList.add('loading');
+    const label = btn.querySelector('.label');
     let token = null;
     if (BREVO_FORM_URL) {
+      if (!tsToken) label.textContent = 'Verifying…';
       token = await getToken();
-      if (!token) { btn.disabled = false; form.classList.remove('loading'); return fail('Please complete the security check below and try again.'); }
+      label.textContent = 'Notify me';
+      if (!token) { btn.disabled = false; form.classList.remove('loading'); return fail(tsError ? 'The security check could not be completed. Please reload the page and try again.' : 'Please complete the security check below and try again.'); }
     }
+    label.textContent = 'Sending…';
     const jobs = [];
     if (BREVO_FORM_URL) jobs.push(sendToBrevo(firstname, email, token));
     if (NOTIFY_ENDPOINT) jobs.push(sendNotification(firstname, email));
-    const [results] = await Promise.all([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 600))]);
-    btn.disabled = false; form.classList.remove('loading');
+    const [results] = await Promise.all([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 300))]);
+    btn.disabled = false; form.classList.remove('loading'); label.textContent = 'Notify me';
 
     if (!jobs.length || !results.some(r => r.status === 'fulfilled')) return fail('Something went wrong. Please try again later.');
 
