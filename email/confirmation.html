@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Almost there, {{ contact.FIRSTNAME }}</title>
+<!--
+  Brevo double opt-in confirmation email – Concierge One
+  - {{ contact.FIRSTNAME }} is replaced by Brevo with the first name from the sign-up form.
+  - {{ doubleoptin }} is replaced by Brevo with the confirmation link. Do not remove it.
+  - Logo: replace the src below with the URL of logo.png once the website is live,
+    or upload email/logo.png in Brevo and use the URL Brevo gives you.
+  Colours from concierge-one/suite (style/colors.less): #F5EFE8 #E6D9CB #B8A08A #6B533E #57432F #3D2F22
+-->
+</head>
+<body style="margin:0;padding:0;background-color:#F5EFE8;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ contact.FIRSTNAME }}, confirm your email address to hear when Concierge One launches.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5EFE8;">
+    <tr>
+      <td align="center" style="padding:40px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+
+          <!-- Logo -->
+          <tr>
+            <td style="padding:0 8px 28px 8px;">
+              <img src="https://conciergeone.ch/email/logo.png" width="200" height="42" alt="Concierge One" style="display:block;border:0;outline:none;width:200px;height:auto;">
+            </td>
+          </tr>
+
+          <!-- Card -->
+          <tr>
+            <td style="background-color:#FFFFFF;border:1px solid #E6D9CB;border-radius:16px;padding:44px 40px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
+              <h1 style="margin:0 0 16px 0;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-0.5px;color:#6B533E;">Almost there, {{ contact.FIRSTNAME }}.</h1>
+              <p style="margin:0 0 28px 0;font-size:16px;line-height:1.6;color:#57432F;">
+                Thanks for signing up for Concierge One &ndash; the all-in-one management software for hotels.
+                Please confirm your email address so we can let you know when we launch.
+              </p>
+
+              <!-- Button -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#6B533E" style="border-radius:12px;">
+                    <a href="{{ doubleoptin }}" target="_blank" style="display:inline-block;padding:15px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:600;color:#F5EFE8;text-decoration:none;border-radius:12px;">Confirm my email</a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:28px 0 0 0;font-size:14px;line-height:1.6;color:#B8A08A;">
+                If the button doesn&rsquo;t work, copy this link into your browser:<br>
+                <a href="{{ doubleoptin }}" style="color:#6B533E;word-break:break-all;">{{ doubleoptin }}</a>
+              </p>
+              <p style="margin:20px 0 0 0;font-size:14px;line-height:1.6;color:#B8A08A;">
+                Didn&rsquo;t sign up? Just ignore this email &ndash; you won&rsquo;t hear from us.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:24px 8px 0 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6;color:#57432F;">
+              &copy; 2026 Concierge One &middot;
+              <a href="mailto:contact@conciergeone.ch" style="color:#6B533E;text-decoration:none;">contact@conciergeone.ch</a> &middot;
+              <a href="https://conciergeone.ch/privacy.html" style="color:#6B533E;text-decoration:none;">Privacy</a>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
